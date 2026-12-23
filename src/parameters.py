@@ -268,6 +268,54 @@ def get_case(cohort: str = "adult", coarctation: bool = False) -> dict:
     return case
 
 
+# Unilateral healthy flows from the reproduction model, last cardiac cycle.
+# MCA territory adds OA and ACHA to MCA, because those ICA branches empty into
+# the ipsilateral MCA pial bed in the regional extension. These flows split the
+# published pial resistance and compliance. They are not fitted to CVR.
+ADULT_HEALTHY_UNILATERAL_FLOW = {
+    "MCA": 141.07738749272045,
+    "ACA": 90.47583977649688,
+    "PCA": 52.748528950194576,
+    "SCA": 34.34494240933485,
+    "OA": 10.128341462347548,
+    "ACHA": 32.43143783357448,
+}
+CHILD_HEALTHY_UNILATERAL_FLOW = {
+    "MCA": 209.0242725204156,
+    "ACA": 134.08223627487232,
+    "PCA": 78.3294985855029,
+    "SCA": 50.86417143982183,
+    "OA": 15.014992651589193,
+    "ACHA": 48.0705400630523,
+}
+
+# Distal anastomosis resistances, mmHg s/mL.
+# Source: Anselmino et al., Sci Rep 2016, supplementary Table S2, which restates
+# the Ursino & Giannessi 2010 circuit (Ann Biomed Eng 38:955-974).
+# Rcam: ACA-MCA, each side. Rcpm: MCA-PCA, each side.
+# Rcaa: left ACA-right ACA. Rcpp: left PCA-right PCA.
+# The table has no direct ACA-PCA resistor. ACA-PCA exchange uses the MCA path
+# and the arterial communicating arteries.
+URSINO_COLLATERAL_R = {
+    "ACA_MCA": 105.0,
+    "MCA_PCA": 120.0,
+    "ACA_ACA": 22.0,
+    "PCA_PCA": 75.0,
+}
+
+
+def healthy_territory_flow(cohort: str = "adult") -> dict:
+    src = ADULT_HEALTHY_UNILATERAL_FLOW if cohort == "adult" else CHILD_HEALTHY_UNILATERAL_FLOW
+    if cohort not in ("adult", "child"):
+        raise ValueError(f"unknown cohort: {cohort}")
+    return {
+        "MCA": src["MCA"] + src["OA"] + src["ACHA"],
+        "ACA": src["ACA"],
+        "PCA": src["PCA"],
+        "SCA": src["SCA"],
+    }
+
+
 def table1_for(cohort: str = "adult", coarctation: bool = False) -> dict:
     if cohort == "adult" and not coarctation:
         return TABLE1

@@ -9,10 +9,11 @@ pip install -r requirements.txt
 PYTHONPATH=src python3 scripts/run_reproduction.py
 PYTHONPATH=src python3 scripts/run_child_coarctation.py
 PYTHONPATH=src python3 scripts/run_cvr_collaterals.py
-PYTHONPATH=src python3 -m pytest tests/test_reproduction.py
+PYTHONPATH=src python3 scripts/run_regional_cvr.py
+PYTHONPATH=src python3 -m pytest tests/test_reproduction.py tests/test_regional.py
 ```
 
-성인 기저 결과는 `results/reproduction.json`과 `results/baseline_vs_table1.csv`에 있습니다. 소아와 축착 결과는 `results/child_coarctation.json`과 `results/child_coarctation_vs_table1.csv`에 있습니다. 측부와 CVR 결과는 `results/cvr_collaterals.json`과 `results/cvr_collaterals.csv`에 있습니다.
+성인 기저 결과는 `results/reproduction.json`과 `results/baseline_vs_table1.csv`에 있습니다. 소아와 축착 결과는 `results/child_coarctation.json`과 `results/child_coarctation_vs_table1.csv`에 있습니다. 공유 연막 회로의 측부와 CVR 결과는 `results/cvr_collaterals.json`과 `results/cvr_collaterals.csv`에 있습니다. 영역 구획 회로의 결과는 `results/regional_cvr.json`, `results/regional_cvr.csv`, `results/regional_stage_cbf.json`에 있습니다.
 
 ## 모델
 
@@ -21,4 +22,6 @@ PYTHONPATH=src python3 -m pytest tests/test_reproduction.py
 - 총 혈액량은 논문에 없어, 성인 2200 mL와 소아 1000 mL를 각 건강군의 대동맥압과 심박출량에만 맞춰 고정했습니다. 축착에도 같은 연령군 값을 씁니다. 뇌혈류나 CVR 목표에는 맞추지 않았습니다.
 - 적분: BDF, 30초, 마지막 심장 주기 평균
 
-감사 결론은 `docs/audit_report.md`에 있습니다. 소아 단계 4 총 CBF는 표 S4를 그대로 쓰면 Table 1보다 높습니다.
+- 영역 확장: 좌우 ACA, MCA, PCA, SCA 연막 구획, 좌우 단계 분리, Ursino 회로의 원위 문합 저항. 공유 연막 재현 경로는 바꾸지 않았습니다.
+
+감사 결론은 `docs/audit_report.md`에 있습니다. 소아 단계 4 총 CBF는 표 S4를 그대로 쓰면 Table 1보다 높습니다. 영역 회로는 건강군 CBF를 보존하지만, 병기 기저 CBF는 Table 1과 공유 회로에서 벗어납니다.
