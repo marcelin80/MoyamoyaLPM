@@ -22,6 +22,6 @@ PYTHONPATH=src python3 -m pytest tests/test_reproduction.py tests/test_regional.
 - 총 혈액량은 논문에 없어, 성인 2200 mL와 소아 1000 mL를 각 건강군의 대동맥압과 심박출량에만 맞춰 고정했습니다. 축착에도 같은 연령군 값을 씁니다. 뇌혈류나 CVR 목표에는 맞추지 않았습니다.
 - 적분: BDF, 30초, 마지막 심장 주기 평균
 
-- 영역 확장: 좌우 ACA, MCA, PCA, SCA 연막 구획, 좌우 단계 분리, Ursino 회로의 원위 문합 저항. 공유 연막 재현 경로는 바꾸지 않았습니다.
+- 영역 확장: 좌우 ACA, MCA, PCA, SCA 결절이 공유 연막 결절로 모입니다. 공유 결절은 공개된 연막 저항과 컴플라이언스를 유지합니다. 공유 연막 재현 경로는 바꾸지 않았습니다.
 
-감사 결론은 `docs/audit_report.md`에 있습니다. 소아 단계 4 총 CBF는 표 S4를 그대로 쓰면 Table 1보다 높습니다. 영역 회로는 건강군 CBF를 보존하지만, 병기 기저 CBF는 Table 1과 공유 회로에서 벗어납니다.
+감사 결론은 `docs/audit_report.md`에 있습니다. 소아 단계 4 총 CBF는 표 S4를 그대로 쓰면 Table 1보다 높습니다. 영역 회로의 병기 기저 CBF는 공유 회로 재현과 1% 이내로 같습니다.

@@ -121,10 +121,10 @@ def main():
     (OUT / "regional_stage_cbf.json").write_text(json.dumps(stage_rows, indent=2))
 
     payload = {
-        "dilation": "each pial-bed resistance x 0.5; stenotic segments held",
-        "pial_split": "published PC resistance and compliance split by healthy reproduction territory flow",
+        "dilation": "shared pial resistance x 0.5; stenotic segments held",
+        "sink": "territory nodes drain to the shared pial node through the published link resistance; shared node keeps published PC resistance and compliance",
         "collateral": "Ursino anastomoses via Anselmino 2016 Table S2: Rcam 105, Rcpm 120, Rcaa 22, Rcpp 75 mmHg s/mL",
-        "not_fitted": "pc_scale, collateral R, pial split, and child SCA were not adjusted to CVR or CBF targets",
+        "not_fitted": "pc_scale, collateral R, coupling resistance, and child SCA were not adjusted to CVR or CBF targets",
         "clinical_comparators": CLINICAL,
         "pairs": pairs,
     }
