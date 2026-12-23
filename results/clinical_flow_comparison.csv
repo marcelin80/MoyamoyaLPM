@@ -1,0 +1,26 @@
+comparison,model,clinical,unit,pct_diff,note
+healthy_ICA_vs_Neff_control,277.3950,254.1000,mL/min,9.17,"Shared reproduction, one ICA. Neff control ICA."
+healthy_BA_vs_Neff_control,167.6135,173.3000,mL/min,-3.28,Shared reproduction basilar flow. Model has no AICA branch.
+stage3_ICA_vs_Neff_bilateral,153.4614,117.9000,mL/min,30.16,Neff bilateral mean is not a Suzuki stage 3 mean.
+stage4_ICA_vs_Neff_bilateral,48.6521,117.9000,mL/min,-58.73,Neff bilateral mean is not a Suzuki stage 4 mean.
+stage3_BA_vs_Neff_bilateral,262.2486,433.7000,mL/min,-39.53,Direction only: both rise versus healthy. Cohort is not stage-matched.
+stage4_BA_vs_Neff_bilateral,345.2258,433.7000,mL/min,-20.40,Direction only: both rise versus healthy. Cohort is not stage-matched.
+stage3_BA_vs_Stanford_preop,262.2486,264.0000,mL/min,-0.66,Mixed surgical cohort. PCA segment in the abstract is not labeled P2.
+healthy_M1_vs_Zurich_nonsymptomatic,140.8998,101.3800,mL/min,38.98,Healthy model M1 versus the Zurich nonsymptomatic side. The clinical side is not a healthy control.
+healthy_A2_vs_Zurich_nonsymptomatic,90.4821,97.2300,mL/min,-6.94,Healthy model ACA2 versus the Zurich nonsymptomatic A2.
+unilateral_s3_diseased_M1_vs_Zurich,78.9957,16.1500,mL/min,389.14,Model left side is Suzuki 3. Zurich cohort is not stage-matched.
+unilateral_s3_diseased_A2_vs_Zurich,16.8190,96.6900,mL/min,-82.61,Zurich symptomatic A2 stays near the nonsymptomatic A2.
+unilateral_s3_diseased_P2_vs_Zurich,61.9575,164.6900,mL/min,-62.38,Zurich symptomatic P2 is higher than the nonsymptomatic P2.
+unilateral_s3_collateral_index_vs_Santhumayor,-85.2214,68.0000,mL/min,-225.33,"Unilateral moyamoya, preoperative median. Collateral flow = ipsilateral (A2+P2) - contralateral (A2+P2). Hemisphere flow = MCA+A2+P2."
+unilateral_s4_diseased_M1_vs_Zurich,35.3299,16.1500,mL/min,118.76,"Model left side is Suzuki 4. Zurich cohort is symptomatic pre-bypass, not stage-matched."
+unilateral_s4_healthy_M1_vs_Zurich,181.5871,101.3800,mL/min,79.12,Pre-bypass surgical cohort. Hemisphere flow is A2+M1+P2.
+unilateral_s4_diseased_A2_vs_Zurich,7.9046,96.6900,mL/min,-91.82,Model ACA2 flow is distal to the anterior communicating artery.
+unilateral_s4_healthy_A2_vs_Zurich,111.1677,97.2300,mL/min,14.33,Pre-bypass surgical cohort. Hemisphere flow is A2+M1+P2.
+unilateral_s4_diseased_P2_vs_Zurich,65.8578,164.6900,mL/min,-60.01,Model PCA2 flow is distal to the posterior communicating artery.
+unilateral_s4_healthy_P2_vs_Zurich,66.8575,123.5400,mL/min,-45.88,Pre-bypass surgical cohort. Hemisphere flow is A2+M1+P2.
+unilateral_s4_collateral_index_vs_Santhumayor,-104.2628,68.0000,mL/min,-253.33,"Unilateral moyamoya, preoperative median. Collateral flow = ipsilateral (A2+P2) - contralateral (A2+P2). Hemisphere flow = MCA+A2+P2."
+unilateral_s4_diseased_hemisphere_vs_Santhumayor,109.0923,227.0000,mL/min,-51.94,Model hemisphere flow uses MCA+ACA2+PCA2.
+healthy_CVR_vs_Liu_MCA,34.4246,57.5000,percent,-40.13,Dilation is pial resistance x 0.5. Liu value is acetazolamide PET CVR.
+bilateral_s4_MCA_CVR_vs_Liu_severe,18.6322,38.9000,percent,-52.10,Suzuki stage 4 is not the same class as Liu severe/occluded.
+unilateral_s4_diseased_MCA_CVR_vs_Hauser_affected,27.7862,39.0000,percent,-28.75,ASL. Cohort mixes preoperative and postoperative examinations.
+unilateral_s4_PCA_CVR_vs_Hauser_PCA,27.7828,47.0000,percent,-40.89,Model PCA CVR is the bilateral tissue mean.

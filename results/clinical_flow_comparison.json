@@ -1,0 +1,280 @@
+{
+  "not_fitted": "Clinical means were read after the simulations. No resistance, pc_scale, collateral R, or coupling R was changed.",
+  "unit_limit": "Tissue CBF in the papers is mL/100 g/min. The model reports mL/min and has no territory mass, so absolute tissue CBF is not converted.",
+  "sources": {
+    "Neff_2006": {
+      "citation": "Neff et al., AJR 2006",
+      "control_ICA": 254.1,
+      "control_BA": 173.3,
+      "bilateral_ICA": 117.9,
+      "bilateral_BA": 433.7,
+      "note": "Bilateral moyamoya mean, not stratified by Suzuki stage. ICA measured at C3. Basilar flow measured between AICA and SCA."
+    },
+    "Zurich_NOVA_2024": {
+      "citation": "Brain Sciences 2024, preoperative NOVA, 12 patients",
+      "symptomatic_M1": 16.15,
+      "nonsymptomatic_M1": 101.38,
+      "symptomatic_A2": 96.69,
+      "nonsymptomatic_A2": 97.23,
+      "symptomatic_P2": 164.69,
+      "nonsymptomatic_P2": 123.54,
+      "symptomatic_hemisphere": 282.77,
+      "nonsymptomatic_hemisphere": 322.15,
+      "note": "Pre-bypass surgical cohort. Hemisphere flow is A2+M1+P2."
+    },
+    "Stanford_qMRA_abstract": {
+      "citation": "Stanford qMRA abstract, preoperative, 64 patients",
+      "BA": 264.0,
+      "right_PCA": 145.0,
+      "note": "Mixed surgical cohort. PCA segment in the abstract is not labeled P2."
+    },
+    "Santhumayor_2024": {
+      "citation": "Santhumayor et al., Neurosurgery 2024",
+      "collateral_median": 68.0,
+      "hemisphere_median": 227.0,
+      "note": "Unilateral moyamoya, preoperative median. Collateral flow = ipsilateral (A2+P2) - contralateral (A2+P2). Hemisphere flow = MCA+A2+P2."
+    },
+    "Liu_2020": {
+      "citation": "Liu/Ishii et al., JMRI 2020, Table 3",
+      "HC_ACA": 56.6,
+      "HC_MCA": 57.5,
+      "HC_PCA": 57.5,
+      "severe_ACA": 43.8,
+      "severe_MCA": 38.9,
+      "note": "Percent CVR after acetazolamide. Severe PCA CVR was not reported."
+    },
+    "Hauser_2021": {
+      "citation": "Hauser et al., Front Neurol 2021, CVR at 15 min",
+      "affected": 39.0,
+      "PCA": 47.0,
+      "contralateral": 49.0,
+      "note": "ASL. Cohort mixes preoperative and postoperative examinations."
+    }
+  },
+  "derived": {
+    "unilateral_s3": {
+      "diseased_pial_A2_P2": 78.77653561240268,
+      "healthy_pial_A2_P2": 163.99793417352976,
+      "collateral_index": -85.22139856112707,
+      "diseased_hemisphere": 157.77224003723182,
+      "healthy_hemisphere": 329.9722037351003,
+      "diseased_P2_minus_healthy_P2": -0.1193585529259451
+    },
+    "unilateral_s4": {
+      "diseased_pial_A2_P2": 73.76242465185682,
+      "healthy_pial_A2_P2": 178.02517884138018,
+      "collateral_index": -104.26275418952336,
+      "diseased_hemisphere": 109.09228676842423,
+      "healthy_hemisphere": 359.6122340364436,
+      "diseased_P2_minus_healthy_P2": -0.9996938748311095
+    },
+    "shared_direction": {
+      "ICA_falls_from_healthy_to_stage4": true,
+      "BA_rises_from_healthy_to_stage4": true,
+      "Neff_ICA_falls": true,
+      "Neff_BA_rises": true
+    }
+  },
+  "comparisons": [
+    {
+      "comparison": "healthy_ICA_vs_Neff_control",
+      "model": 277.39503262038005,
+      "clinical": 254.1,
+      "unit": "mL/min",
+      "pct_diff": 9.16766336890203,
+      "note": "Shared reproduction, one ICA. Neff control ICA."
+    },
+    {
+      "comparison": "healthy_BA_vs_Neff_control",
+      "model": 167.61345893347607,
+      "clinical": 173.3,
+      "unit": "mL/min",
+      "pct_diff": -3.281327793724145,
+      "note": "Shared reproduction basilar flow. Model has no AICA branch."
+    },
+    {
+      "comparison": "stage3_ICA_vs_Neff_bilateral",
+      "model": 153.46135255300268,
+      "clinical": 117.9,
+      "unit": "mL/min",
+      "pct_diff": 30.16230072349676,
+      "note": "Neff bilateral mean is not a Suzuki stage 3 mean."
+    },
+    {
+      "comparison": "stage4_ICA_vs_Neff_bilateral",
+      "model": 48.652095287869024,
+      "clinical": 117.9,
+      "unit": "mL/min",
+      "pct_diff": -58.73443995939862,
+      "note": "Neff bilateral mean is not a Suzuki stage 4 mean."
+    },
+    {
+      "comparison": "stage3_BA_vs_Neff_bilateral",
+      "model": 262.2486429109898,
+      "clinical": 433.7,
+      "unit": "mL/min",
+      "pct_diff": -39.53224742656448,
+      "note": "Direction only: both rise versus healthy. Cohort is not stage-matched."
+    },
+    {
+      "comparison": "stage4_BA_vs_Neff_bilateral",
+      "model": 345.2258352801133,
+      "clinical": 433.7,
+      "unit": "mL/min",
+      "pct_diff": -20.399853520840832,
+      "note": "Direction only: both rise versus healthy. Cohort is not stage-matched."
+    },
+    {
+      "comparison": "stage3_BA_vs_Stanford_preop",
+      "model": 262.2486429109898,
+      "clinical": 264.0,
+      "unit": "mL/min",
+      "pct_diff": -0.663392836746282,
+      "note": "Mixed surgical cohort. PCA segment in the abstract is not labeled P2."
+    },
+    {
+      "comparison": "healthy_M1_vs_Zurich_nonsymptomatic",
+      "model": 140.89984916305943,
+      "clinical": 101.38,
+      "unit": "mL/min",
+      "pct_diff": 38.981898957446674,
+      "note": "Healthy model M1 versus the Zurich nonsymptomatic side. The clinical side is not a healthy control."
+    },
+    {
+      "comparison": "healthy_A2_vs_Zurich_nonsymptomatic",
+      "model": 90.48206743780302,
+      "clinical": 97.23,
+      "unit": "mL/min",
+      "pct_diff": -6.940175421368897,
+      "note": "Healthy model ACA2 versus the Zurich nonsymptomatic A2."
+    },
+    {
+      "comparison": "unilateral_s3_diseased_M1_vs_Zurich",
+      "model": 78.99570442482916,
+      "clinical": 16.15,
+      "unit": "mL/min",
+      "pct_diff": 389.1374886986326,
+      "note": "Model left side is Suzuki 3. Zurich cohort is not stage-matched."
+    },
+    {
+      "comparison": "unilateral_s3_diseased_A2_vs_Zurich",
+      "model": 16.818991008140227,
+      "clinical": 96.69,
+      "unit": "mL/min",
+      "pct_diff": -82.60524251924684,
+      "note": "Zurich symptomatic A2 stays near the nonsymptomatic A2."
+    },
+    {
+      "comparison": "unilateral_s3_diseased_P2_vs_Zurich",
+      "model": 61.95754460426245,
+      "clinical": 164.69,
+      "unit": "mL/min",
+      "pct_diff": -62.37929163624843,
+      "note": "Zurich symptomatic P2 is higher than the nonsymptomatic P2."
+    },
+    {
+      "comparison": "unilateral_s3_collateral_index_vs_Santhumayor",
+      "model": -85.22139856112707,
+      "clinical": 68.0,
+      "unit": "mL/min",
+      "pct_diff": -225.32558611930452,
+      "note": "Unilateral moyamoya, preoperative median. Collateral flow = ipsilateral (A2+P2) - contralateral (A2+P2). Hemisphere flow = MCA+A2+P2."
+    },
+    {
+      "comparison": "unilateral_s4_diseased_M1_vs_Zurich",
+      "model": 35.32986211656742,
+      "clinical": 16.15,
+      "unit": "mL/min",
+      "pct_diff": 118.76075613973636,
+      "note": "Model left side is Suzuki 4. Zurich cohort is symptomatic pre-bypass, not stage-matched."
+    },
+    {
+      "comparison": "unilateral_s4_healthy_M1_vs_Zurich",
+      "model": 181.5870551950634,
+      "clinical": 101.38,
+      "unit": "mL/min",
+      "pct_diff": 79.11526454435138,
+      "note": "Pre-bypass surgical cohort. Hemisphere flow is A2+M1+P2."
+    },
+    {
+      "comparison": "unilateral_s4_diseased_A2_vs_Zurich",
+      "model": 7.904624096228402,
+      "clinical": 96.69,
+      "unit": "mL/min",
+      "pct_diff": -91.82477598900776,
+      "note": "Model ACA2 flow is distal to the anterior communicating artery."
+    },
+    {
+      "comparison": "unilateral_s4_healthy_A2_vs_Zurich",
+      "model": 111.16768441092066,
+      "clinical": 97.23,
+      "unit": "mL/min",
+      "pct_diff": 14.33475718494359,
+      "note": "Pre-bypass surgical cohort. Hemisphere flow is A2+M1+P2."
+    },
+    {
+      "comparison": "unilateral_s4_diseased_P2_vs_Zurich",
+      "model": 65.85780055562842,
+      "clinical": 164.69,
+      "unit": "mL/min",
+      "pct_diff": -60.011050728260116,
+      "note": "Model PCA2 flow is distal to the posterior communicating artery."
+    },
+    {
+      "comparison": "unilateral_s4_healthy_P2_vs_Zurich",
+      "model": 66.85749443045952,
+      "clinical": 123.54,
+      "unit": "mL/min",
+      "pct_diff": -45.881905107285476,
+      "note": "Pre-bypass surgical cohort. Hemisphere flow is A2+M1+P2."
+    },
+    {
+      "comparison": "unilateral_s4_collateral_index_vs_Santhumayor",
+      "model": -104.26275418952336,
+      "clinical": 68.0,
+      "unit": "mL/min",
+      "pct_diff": -253.32757969047555,
+      "note": "Unilateral moyamoya, preoperative median. Collateral flow = ipsilateral (A2+P2) - contralateral (A2+P2). Hemisphere flow = MCA+A2+P2."
+    },
+    {
+      "comparison": "unilateral_s4_diseased_hemisphere_vs_Santhumayor",
+      "model": 109.09228676842423,
+      "clinical": 227.0,
+      "unit": "mL/min",
+      "pct_diff": -51.94172389056201,
+      "note": "Model hemisphere flow uses MCA+ACA2+PCA2."
+    },
+    {
+      "comparison": "healthy_CVR_vs_Liu_MCA",
+      "model": 34.42457617743522,
+      "clinical": 57.5,
+      "unit": "percent",
+      "pct_diff": -40.13117186533005,
+      "note": "Dilation is pial resistance x 0.5. Liu value is acetazolamide PET CVR."
+    },
+    {
+      "comparison": "bilateral_s4_MCA_CVR_vs_Liu_severe",
+      "model": 18.632210381871978,
+      "clinical": 38.9,
+      "unit": "percent",
+      "pct_diff": -52.10228693606175,
+      "note": "Suzuki stage 4 is not the same class as Liu severe/occluded."
+    },
+    {
+      "comparison": "unilateral_s4_diseased_MCA_CVR_vs_Hauser_affected",
+      "model": 27.786234286742758,
+      "clinical": 39.0,
+      "unit": "percent",
+      "pct_diff": -28.753245418608312,
+      "note": "ASL. Cohort mixes preoperative and postoperative examinations."
+    },
+    {
+      "comparison": "unilateral_s4_PCA_CVR_vs_Hauser_PCA",
+      "model": 27.782768401118215,
+      "clinical": 47.0,
+      "unit": "percent",
+      "pct_diff": -40.88772680613146,
+      "note": "Model PCA CVR is the bilateral tissue mean."
+    }
+  ]
+}
