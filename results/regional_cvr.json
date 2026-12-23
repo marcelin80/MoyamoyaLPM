@@ -1,8 +1,8 @@
 {
-  "dilation": "each pial-bed resistance x 0.5; stenotic segments held",
-  "pial_split": "published PC resistance and compliance split by healthy reproduction territory flow",
+  "dilation": "shared pial resistance x 0.5; stenotic segments held",
+  "sink": "territory nodes drain to the shared pial node through the published link resistance; shared node keeps published PC resistance and compliance",
   "collateral": "Ursino anastomoses via Anselmino 2016 Table S2: Rcam 105, Rcpm 120, Rcaa 22, Rcpp 75 mmHg s/mL",
-  "not_fitted": "pc_scale, collateral R, pial split, and child SCA were not adjusted to CVR or CBF targets",
+  "not_fitted": "pc_scale, collateral R, coupling resistance, and child SCA were not adjusted to CVR or CBF targets",
   "clinical_comparators": {
     "Fan_2021_healthy_whole_brain_CVR": "40 +/- 18%",
     "Igarashi_2021_MCA_CVR": "ipsilateral 11.5 +/- 11.9%; contralateral 18.1 +/- 11.0%; bilateral 13.6 +/- 12.7%",
