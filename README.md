@@ -10,10 +10,11 @@ PYTHONPATH=src python3 scripts/run_reproduction.py
 PYTHONPATH=src python3 scripts/run_child_coarctation.py
 PYTHONPATH=src python3 scripts/run_cvr_collaterals.py
 PYTHONPATH=src python3 scripts/run_regional_cvr.py
-PYTHONPATH=src python3 -m pytest tests/test_reproduction.py tests/test_regional.py
+PYTHONPATH=src python3 scripts/compare_clinical_flows.py
+PYTHONPATH=src python3 -m pytest tests/test_reproduction.py tests/test_regional.py tests/test_clinical_compare.py
 ```
 
-성인 기저 결과는 `results/reproduction.json`과 `results/baseline_vs_table1.csv`에 있습니다. 소아와 축착 결과는 `results/child_coarctation.json`과 `results/child_coarctation_vs_table1.csv`에 있습니다. 공유 연막 회로의 측부와 CVR 결과는 `results/cvr_collaterals.json`과 `results/cvr_collaterals.csv`에 있습니다. 영역 구획 회로의 결과는 `results/regional_cvr.json`, `results/regional_cvr.csv`, `results/regional_stage_cbf.json`에 있습니다.
+성인 기저 결과는 `results/reproduction.json`과 `results/baseline_vs_table1.csv`에 있습니다. 소아와 축착 결과는 `results/child_coarctation.json`과 `results/child_coarctation_vs_table1.csv`에 있습니다. 공유 연막 회로의 측부와 CVR 결과는 `results/cvr_collaterals.json`과 `results/cvr_collaterals.csv`에 있습니다. 영역 구획 회로의 결과는 `results/regional_cvr.json`, `results/regional_cvr.csv`, `results/regional_stage_cbf.json`에 있습니다. 이미 실행한 혈관 유량과 CVR을 공개 임상 집계와 대조한 결과는 `results/clinical_flow_comparison.json`과 `results/clinical_flow_comparison.csv`에 있습니다. 이 대조는 저항, 확장 계수, 측부 저항을 바꾸지 않습니다.
 
 ## 모델
 
