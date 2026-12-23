@@ -1,22 +1,23 @@
 # MoyamoyaLPM
 
-Bozkurt & Bozkurt (2023) 성인 0D 집중 순환 모델의 재현과 검증 기록입니다.
+Bozkurt & Bozkurt (2023) 0D 집중 순환 모델의 재현과 검증 기록입니다. 성인, 소아, 대동맥 축착 조건을 포함합니다.
 
 ## 실행
 
 ```bash
 pip install -r requirements.txt
 PYTHONPATH=src python3 scripts/run_reproduction.py
+PYTHONPATH=src python3 scripts/run_child_coarctation.py
 PYTHONPATH=src python3 -m pytest tests/test_reproduction.py
 ```
 
-결과는 `results/reproduction.json`과 `results/baseline_vs_table1.csv`에 저장됩니다.
+성인 기저·CVR 결과는 `results/reproduction.json`과 `results/baseline_vs_table1.csv`에 있습니다. 소아와 축착 결과는 `results/child_coarctation.json`과 `results/child_coarctation_vs_table1.csv`에 있습니다.
 
 ## 모델
 
-- 파라미터: 2023년 보충표 S1–S3
-- 회로: 2023년 그림 1. 안구동맥은 안구 결절에서 연막 결절로 연결되고, 표 S3의 `R = 0.018`은 그림의 Rl/Rr로 안구 결절과 두개내 ICA 결절 사이에 둡니다.
-- 총 혈액량 2200 mL는 논문에 없어, 건강군 대동맥압과 심박출량에만 맞춰 고정했습니다. 뇌혈류나 CVR 목표에는 맞추지 않았습니다.
+- 파라미터: 2023년 보충표 S1–S4. 축착은 표 S2의 괄호 값입니다.
+- 회로: 2023년 그림 1. 안구동맥은 안구 결절에서 연막 결절로 연결되고, 표 S3·S4의 `R`은 그림의 Rl/Rr로 안구 결절과 두개내 ICA 결절 사이에 둡니다.
+- 총 혈액량은 논문에 없어, 성인 2200 mL와 소아 1000 mL를 각 건강군의 대동맥압과 심박출량에만 맞춰 고정했습니다. 축착에도 같은 연령군 값을 씁니다. 뇌혈류나 CVR 목표에는 맞추지 않았습니다.
 - 적분: BDF, 30초, 마지막 심장 주기 평균
 
-감사 결론은 `docs/audit_report.md`에 있습니다.
+감사 결론은 `docs/audit_report.md`에 있습니다. 소아 단계 4 총 CBF는 표 S4를 그대로 쓰면 Table 1보다 높습니다.

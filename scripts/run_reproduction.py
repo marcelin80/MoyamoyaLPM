@@ -29,7 +29,7 @@ def run_one(label: str, cfg: SimConfig) -> dict:
         "collateral_r": cfg.collateral_r,
         "stenosis_scale": cfg.stenosis_scale,
         "inlet_scale": cfg.inlet_scale,
-        "v_total": cfg.v_total,
+        "v_total": cfg.volume(),
         "metrics": met,
         "pc_change_from_previous_cycle": met["PC"] - met_prev["PC"],
     }

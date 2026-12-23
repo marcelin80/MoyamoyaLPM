@@ -1,16 +1,17 @@
-"""Published parameters for the Bozkurt & Bozkurt (2023) adult model.
+"""Published parameters for the Bozkurt & Bozkurt (2023) adult and child models.
 
 Sources
 -------
 - Cardiac chambers: Supplementary Table S1, Bioengineering 2023, 10, 77.
-- Systemic and pulmonary loop: Supplementary Table S2.
-- Circle of Willis: Supplementary Table S3.
+- Systemic and pulmonary loop: Supplementary Table S2. Bracketed values are coarctation.
+- Circle of Willis: Supplementary Table S3 (adult) and Table S4 (child).
 - Activation functions: Bozkurt, PLoS ONE 2019, 14, e0224663, cited by the 2023 paper.
 - Circuit topology: 2023 Figure 1, cross-checked against Appl. Sci. 2020, 10, 876, Figure 2.
 
-The 2023 paper does not publish total blood volume. V_TOTAL_ML is an initialization
-assumption, chosen only so that healthy aortic pressure and cardiac output land near
-the published healthy values. It is not fitted to cerebral flow or CVR targets.
+The 2023 paper does not publish total blood volume. V_TOTAL_ML and CHILD_V_TOTAL_ML
+are initialization assumptions, chosen only so that healthy aortic pressure and
+cardiac output land near the published healthy values. They are not fitted to
+cerebral flow or CVR targets. Coarctation keeps the same cohort volume.
 """
 
 from __future__ import annotations
@@ -114,3 +115,166 @@ TABLE1 = {
 
 # Previous lost-run audit numbers, retained only for comparison after reimplementation.
 PREVIOUS_AUDIT_PC = {0: 751, 1: 712, 2: 664, 3: 596, 4: 507}
+
+# Table S1, child. Cycle length 0.75 s, 80 bpm.
+CHILD_T = 0.75
+CHILD_LV = dict(A=1.0, B=0.024, Ees=3.5, V0=10.0)
+CHILD_RV = dict(A=1.0, B=0.024, Ees=1.4, V0=25.0)
+CHILD_LA = dict(Emax=0.4, Emin=0.2, V0=5.0)
+CHILD_RA = dict(Emax=0.4, Emin=0.2, V0=5.0)
+
+# Table S2, child, no coarctation.
+CHILD_SYS = dict(
+    R_ao=0.02,
+    C_ao=0.10,
+    L_ao=1e-5,
+    R_aa=0.05,
+    C_aa=0.20,
+    L_aa=1e-5,
+    R_ars=0.75,
+    C_ars=1.1,
+    L_ars=1e-5,
+    R_cs=0.24,
+    C_cs=2.0,
+    R_vs=0.12,
+    C_vs=17.0,
+    R_ap=0.02,
+    C_ap=2.2,
+    L_ap=1e-5,
+    R_arp=0.10,
+    C_arp=3.4,
+    L_arp=1e-5,
+    R_vp=0.12,
+    C_vp=17.0,
+    R_mv=0.0025,
+    R_av=0.0025,
+    R_tv=0.001,
+    R_pv=0.001,
+)
+
+# Table S4 resistances by stage.
+CHILD_COW_R = {
+    "ICA": [0.96, 2.39, 4.97, 5.93, 47.78],
+    "VA": [2.75, 2.75, 2.75, 2.75, 2.75],
+    "BA": [3.56, 2.49, 3.56, 3.56, 1.78],
+    "ACA1": [5.37, 5.37, 3.22, 53.68, 75.16],
+    "ACA2": [2.30, 2.30, 2.30, 2.30, 3.45],
+    "ACHA": [21.39, 21.39, 21.39, 21.39, 21.39],
+    "ACOA": [29.46, 29.46, 29.46, 29.46, 29.46],
+    "MCA": [4.92, 4.92, 6.39, 6.39, 3.93],
+    "PCA1": [0.45, 0.45, 0.18, 0.14, 6.78],
+    "PCA2": [2.13, 2.13, 0.85, 0.63, 10.66],
+    "PCOA": [176.79, 176.79, 141.43, 141.43, 70.71],
+    "SCA": [3.93, 3.93, 3.93, 3.93, 3.93],
+    "OA": [68.75, 68.75, 68.75, 68.75, 68.75],
+    "R_LINK": [0.0098, 0.0098, 0.0098, 0.0098, 0.0098],
+    "PC": [1.98, 1.98, 1.98, 1.98, 1.98],
+    "CC": [0.055, 0.055, 0.055, 0.055, 0.055],
+    "VC": [0.055, 0.055, 0.055, 0.055, 0.055],
+}
+
+CHILD_COW_C = {
+    "BA": 6e-4,
+    "PCA1": 6e-4,
+    "ACA2": 6e-4,
+    "MCA": 6e-4,
+    "PCA2": 6e-4,
+    "OA": 6e-4,
+    "PC": 0.10,
+    "CC": 0.70,
+    "VC": 2.20,
+}
+
+CHILD_COW_L = {
+    "ICA": 1e-5,
+    "VA": 1e-5,
+}
+
+# Table S2 brackets: coarctation lowers aortic, aortic-arch, and arteriolar
+# compliance and raises systemic arteriolar resistance.
+COARCTATION = {
+    "adult": dict(C_ao=0.02, C_aa=0.12, R_ars=1.20, C_ars=0.7),
+    "child": dict(C_ao=0.008, C_aa=0.08, R_ars=1.25, C_ars=0.6),
+}
+
+# Unpublished in 2023. Initialization only.
+# Chosen so healthy child SBP/DBP/CO sit near Table 1 (102/58 mmHg, 4.60 L/min).
+# Not fitted to CBF. The same volume is used for child coarctation.
+CHILD_V_TOTAL_ML = 1000.0
+
+TABLE1_CHILD = {
+    0: dict(SBP=102, DBP=58, CO=4.60, CBF=1072, ICA=412, VA=124, BA=249, ACA=134, MCA=209, PCA=73),
+    1: dict(SBP=103, DBP=58, CO=4.59, CBF=1007, ICA=330, VA=174, BA=347, ACA=108, MCA=168, PCA=104),
+    2: dict(SBP=105, DBP=60, CO=4.57, CBF=892, ICA=263, VA=183, BA=366, ACA=118, MCA=102, PCA=144),
+    3: dict(SBP=106, DBP=61, CO=4.56, CBF=831, ICA=212, VA=203, BA=406, ACA=16, MCA=137, PCA=169),
+    4: dict(SBP=110, DBP=65, CO=4.50, CBF=537, ICA=58, VA=210, BA=420, ACA=2.69, MCA=54, PCA=103),
+}
+
+TABLE1_COA_ADULT = {
+    0: dict(SBP=147, DBP=84, CO=4.79, CBF=926, ICA=356, VA=107, BA=215, ACA=116, MCA=181, PCA=63),
+    1: dict(SBP=148, DBP=84, CO=4.78, CBF=867, ICA=284, VA=149, BA=299, ACA=93, MCA=145, PCA=89),
+    2: dict(SBP=150, DBP=85, CO=4.76, CBF=806, ICA=257, VA=146, BA=291, ACA=121, MCA=91, PCA=115),
+    3: dict(SBP=151, DBP=86, CO=4.75, CBF=735, ICA=198, VA=169, BA=339, ACA=16, MCA=122, PCA=149),
+    4: dict(SBP=154, DBP=89, CO=4.71, CBF=576, ICA=63, VA=225, BA=449, ACA=0.99, MCA=69, PCA=134),
+}
+
+TABLE1_COA_CHILD = {
+    0: dict(SBP=133, DBP=64, CO=4.58, CBF=1421, ICA=546, VA=165, BA=330, ACA=178, MCA=278, PCA=97),
+    1: dict(SBP=135, DBP=66, CO=4.56, CBF=1341, ICA=439, VA=231, BA=462, ACA=144, MCA=224, PCA=138),
+    2: dict(SBP=138, DBP=68, CO=4.53, CBF=1197, ICA=353, VA=246, BA=491, ACA=158, MCA=137, PCA=194),
+    3: dict(SBP=139, DBP=69, CO=4.52, CBF=1121, ICA=286, VA=274, BA=548, ACA=21, MCA=185, PCA=228),
+    4: dict(SBP=147, DBP=76, CO=4.44, CBF=741, ICA=81, VA=290, BA=579, ACA=3.71, MCA=74, PCA=142),
+}
+
+
+def get_case(cohort: str = "adult", coarctation: bool = False) -> dict:
+    if cohort not in ("adult", "child"):
+        raise ValueError(f"unknown cohort: {cohort}")
+    if cohort == "adult":
+        case = dict(
+            cohort="adult",
+            T=T,
+            LV=LV,
+            RV=RV,
+            LA=LA,
+            RA=RA,
+            SYS=dict(SYS),
+            COW_R=COW_R,
+            COW_C=COW_C,
+            COW_L=COW_L,
+            v_total=V_TOTAL_ML,
+        )
+    else:
+        case = dict(
+            cohort="child",
+            T=CHILD_T,
+            LV=CHILD_LV,
+            RV=CHILD_RV,
+            LA=CHILD_LA,
+            RA=CHILD_RA,
+            SYS=dict(CHILD_SYS),
+            COW_R=CHILD_COW_R,
+            COW_C=CHILD_COW_C,
+            COW_L=CHILD_COW_L,
+            v_total=CHILD_V_TOTAL_ML,
+        )
+    case["T1"] = 0.33 * case["T"]
+    case["T2"] = 0.45 * case["T"]
+    case["TA"] = 0.8 * case["T"]
+    case["D_ATRIAL"] = 0.05 * case["T"]
+    case["coarctation"] = coarctation
+    if coarctation:
+        case["SYS"].update(COARCTATION[cohort])
+    return case
+
+
+def table1_for(cohort: str = "adult", coarctation: bool = False) -> dict:
+    if cohort == "adult" and not coarctation:
+        return TABLE1
+    if cohort == "child" and not coarctation:
+        return TABLE1_CHILD
+    if cohort == "adult" and coarctation:
+        return TABLE1_COA_ADULT
+    if cohort == "child" and coarctation:
+        return TABLE1_COA_CHILD
+    raise ValueError(f"unknown case: {cohort}, coarctation={coarctation}")
