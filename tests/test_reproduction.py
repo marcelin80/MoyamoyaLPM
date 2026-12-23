@@ -62,3 +62,15 @@ def test_child_stage4_cbf_exceeds_table1():
     coa = SimConfig(stage=4, t_end=30.0, cohort="child", coarctation=True)
     m_coa = cycle_metrics(simulate(coa), coa)
     assert m_coa["PC"] > 1.15 * TABLE1_COA_CHILD[4]["CBF"]
+
+
+def test_adult_healthy_cvr_and_uniform_regional_cvr():
+    base_cfg = SimConfig(stage=0, t_end=30.0)
+    dilated_cfg = SimConfig(stage=0, t_end=30.0, pc_scale=0.5)
+    base = cycle_metrics(simulate(base_cfg), base_cfg)
+    dilated = cycle_metrics(simulate(dilated_cfg), dilated_cfg)
+    cvr_pc = 100.0 * (dilated["PC"] - base["PC"]) / base["PC"]
+    cvr_mca = 100.0 * (dilated["MCA"] - base["MCA"]) / base["MCA"]
+    cvr_pca = 100.0 * (dilated["PCA"] - base["PCA"]) / base["PCA"]
+    assert abs(cvr_pc - 34.50) < 0.2
+    assert abs(cvr_mca - cvr_pca) < 0.2

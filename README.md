@@ -8,10 +8,11 @@ Bozkurt & Bozkurt (2023) 0D 집중 순환 모델의 재현과 검증 기록입�
 pip install -r requirements.txt
 PYTHONPATH=src python3 scripts/run_reproduction.py
 PYTHONPATH=src python3 scripts/run_child_coarctation.py
+PYTHONPATH=src python3 scripts/run_cvr_collaterals.py
 PYTHONPATH=src python3 -m pytest tests/test_reproduction.py
 ```
 
-성인 기저·CVR 결과는 `results/reproduction.json`과 `results/baseline_vs_table1.csv`에 있습니다. 소아와 축착 결과는 `results/child_coarctation.json`과 `results/child_coarctation_vs_table1.csv`에 있습니다.
+성인 기저 결과는 `results/reproduction.json`과 `results/baseline_vs_table1.csv`에 있습니다. 소아와 축착 결과는 `results/child_coarctation.json`과 `results/child_coarctation_vs_table1.csv`에 있습니다. 측부와 CVR 결과는 `results/cvr_collaterals.json`과 `results/cvr_collaterals.csv`에 있습니다.
 
 ## 모델
 
