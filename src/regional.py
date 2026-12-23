@@ -6,15 +6,19 @@ This module is a separate circuit used only for the CVR and collateral claim:
 - Eight pial beds: left and right ACA, MCA, PCA, and SCA.
 - MCA, OA, and ACHA on one side empty into that side's MCA bed.
 - ACA2, PCA2, and SCA empty into the matching ACA, PCA, and SCA beds.
-- Published pial resistance and compliance are split by healthy territory flow
-  from the reproduction model. The split is not fitted to CVR.
+- Territory nodes keep a small compliance and drain into the shared pial node.
+  The shared node keeps the published pial compliance and resistance, so the
+  stage-dependent vessel resistances see the same common distal sink as the
+  reproduction circuit. The previous split of pial resistance into large
+  territory resistors is not used: those resistors sat in series with PCA2 and
+  SCA and blocked the published stage redistribution.
 - Left and right anterior stages can differ. Posterior vessels stay at the
   shared stage when both sides match, and stay healthy for unilateral anterior
   disease unless ``posterior_stage`` is set.
 - Distal collaterals use the Ursino anastomosis resistances restated by
   Anselmino et al. 2016. They connect pial beds, not ACA2 to PCA2.
 
-Acetazolamide-style dilation multiplies every pial-bed resistance by
+Acetazolamide-style dilation multiplies the shared pial resistance by
 ``pc_scale``. Stenotic segment resistances stay at the stage value.
 """
 
@@ -54,6 +58,7 @@ NAMES = [
     "V_pca",
     "V_lpca2",
     "V_rpca2",
+    "V_pc",
     "V_laca_pc",
     "V_raca_pc",
     "V_lmca_pc",
@@ -104,6 +109,15 @@ class RegionalConfig:
     cohort: str = "adult"
     coarctation: bool = False
     v_total: float | None = None
+    # Resistance from each territory node to the shared pial node.
+    # None uses the published intracranial link resistance, the smallest
+    # resistor already present in the Circle of Willis table.
+    couple_r: float | None = None
+
+    def coupling_resistance(self) -> float:
+        if self.couple_r is not None:
+            return float(self.couple_r)
+        return float(self.case()["COW_R"]["R_LINK"][0])
 
     def case(self) -> dict:
         return get_case(self.cohort, self.coarctation)
@@ -134,20 +148,16 @@ def _r(case: dict, name: str, stage: int) -> float:
 
 
 def bed_parameters(cfg: RegionalConfig) -> dict:
-    """Split published pial R and C by healthy unilateral territory flow."""
+    """Territory nodes use the published arterial compliance. Healthy flows are labels only."""
     case = cfg.case()
     flows = healthy_territory_flow(cfg.cohort)
-    total = 2.0 * sum(flows.values())
-    r_pc = float(case["COW_R"]["PC"][0])
-    c_pc = float(case["COW_C"]["PC"])
+    c_node = float(case["COW_C"]["MCA"])
     beds = {}
     for side in SIDES:
         for terr in TERRITORIES:
-            q = flows[terr]
             beds[(side, terr)] = {
-                "R": r_pc * total / q,
-                "C": c_pc * q / total,
-                "flow_ml_min": q,
+                "C": c_node,
+                "flow_ml_min": flows[terr],
             }
     return beds
 
@@ -182,6 +192,7 @@ def initial_state(cfg: RegionalConfig) -> np.ndarray:
         ("V_pca", cow_c["PCA1"]),
         ("V_lpca2", cow_c["PCA2"]),
         ("V_rpca2", cow_c["PCA2"]),
+        ("V_pc", cow_c["PC"]),
         ("V_cc", cow_c["CC"]),
         ("V_vc", cow_c["VC"]),
     ):
@@ -224,6 +235,7 @@ def _pressures(y: np.ndarray, cfg: RegionalConfig, t: float) -> dict:
         "pca": y[IX["V_pca"]] / cow_c["PCA1"],
         "lpca2": y[IX["V_lpca2"]] / cow_c["PCA2"],
         "rpca2": y[IX["V_rpca2"]] / cow_c["PCA2"],
+        "pc": y[IX["V_pc"]] / cow_c["PC"],
         "cc": y[IX["V_cc"]] / cow_c["CC"],
         "vc": y[IX["V_vc"]] / cow_c["VC"],
     }
@@ -287,12 +299,13 @@ def rhs(t: float, y: np.ndarray, cfg: RegionalConfig) -> np.ndarray:
         q_aa = (p["V_laca_pc"] - p["V_raca_pc"]) / URSINO_COLLATERAL_R["ACA_ACA"]
         q_pp = (p["V_lpca_pc"] - p["V_rpca_pc"]) / URSINO_COLLATERAL_R["PCA_PCA"]
 
+    r_couple = cfg.coupling_resistance()
     q_out = {}
-    q_pc = 0.0
+    q_to_pc = 0.0
     for key, name in PIAL.items():
-        r_bed = beds[key]["R"] * cfg.pc_scale
-        q_out[key] = (p[name] - p["cc"]) / r_bed
-        q_pc += q_out[key]
+        q_out[key] = (p[name] - p["pc"]) / r_couple
+        q_to_pc += q_out[key]
+    q_pc = (p["pc"] - p["cc"]) / (_r(case, "PC", 0) * cfg.pc_scale)
     q_cc = (p["cc"] - p["vc"]) / _r(case, "CC", 0)
     q_vc = (p["vc"] - p["vs"]) / _r(case, "VC", 0)
 
@@ -337,6 +350,7 @@ def rhs(t: float, y: np.ndarray, cfg: RegionalConfig) -> np.ndarray:
     dy[IX["V_rpca_pc"]] = q_rpca2 + q_rmp + q_pp - q_out[("R", "PCA")]
     dy[IX["V_lsca_pc"]] = q_lsca - q_out[("L", "SCA")]
     dy[IX["V_rsca_pc"]] = q_rsca - q_out[("R", "SCA")]
+    dy[IX["V_pc"]] = q_to_pc - q_pc
     dy[IX["V_cc"]] = q_pc - q_cc
     dy[IX["V_vc"]] = q_cc - q_vc
 
@@ -413,12 +427,11 @@ def cycle_metrics(sol, cfg: RegionalConfig, t_end: float | None = None) -> dict:
         series["racha"].append((p["rmca"] - p["V_rmca_pc"]) / _r(case, "ACHA", right))
         series["lsca"].append((p["pca"] - p["V_lsca_pc"]) / _r(case, "SCA", post))
         series["rsca"].append((p["pca"] - p["V_rsca_pc"]) / _r(case, "SCA", post))
-        q_pc = 0.0
+        r_couple = cfg.coupling_resistance()
         for key, name in PIAL.items():
-            flow = (p[name] - p["cc"]) / (beds[key]["R"] * cfg.pc_scale)
+            flow = (p[name] - p["pc"]) / r_couple
             series[f"{key[0].lower()}{key[1].lower()}_t"].append(flow)
-            q_pc += flow
-        series["pc"].append(q_pc)
+        series["pc"].append((p["pc"] - p["cc"]) / (_r(case, "PC", 0) * cfg.pc_scale))
         if cfg.collaterals:
             series["lam"].append((p["V_laca_pc"] - p["V_lmca_pc"]) / URSINO_COLLATERAL_R["ACA_MCA"])
             series["ram"].append((p["V_raca_pc"] - p["V_rmca_pc"]) / URSINO_COLLATERAL_R["ACA_MCA"])
